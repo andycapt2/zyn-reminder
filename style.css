@@ -97,6 +97,7 @@ html, body {
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Starts at 12:00 position */
   transform: rotate(-90deg);
   pointer-events: none;
 }
@@ -114,7 +115,7 @@ html, body {
   stroke-linecap: round;
   stroke-dasharray: 917.35; /* 2 * PI * 146 */
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+  transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
   filter: drop-shadow(0 0 8px var(--accent-glow));
 }
 
@@ -136,15 +137,6 @@ html, body {
 
 .zyn-can:active {
   transform: scale(0.94);
-}
-
-.zyn-can.running {
-  animation: subtle-breathe 3s ease-in-out infinite;
-}
-
-@keyframes subtle-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.018); }
 }
 
 .can-rim {

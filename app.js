@@ -90,8 +90,10 @@
   function updateUI() {
     timerDisplay.textContent = formatTime(remainingSeconds);
 
-    const fractionRemaining = remainingSeconds / DURATION_SECONDS;
-    const offset = RING_CIRCUMFERENCE * (1 - fractionRemaining);
+    // Negative strokeDashoffset shrinks the ring clockwise from 12:00
+    // so the leading edge sweeps clockwise like a clock hand and finishes at 12:00.
+    const fractionElapsed = 1 - remainingSeconds / DURATION_SECONDS;
+    const offset = -RING_CIRCUMFERENCE * fractionElapsed;
     progressCircle.style.strokeDashoffset = offset;
   }
 
@@ -109,7 +111,6 @@
     isPaused = false;
     endTimeMs = Date.now() + remainingSeconds * 1000;
 
-    canButton.classList.add("running");
     tapHint.textContent = "RUNNING";
     statusText.textContent = "Countdown active — keep this tab open for alarm";
     pauseBtn.disabled = false;
@@ -128,7 +129,6 @@
     intervalId = null;
 
     remainingSeconds = Math.max(0, Math.ceil((endTimeMs - Date.now()) / 1000));
-    canButton.classList.remove("running");
     tapHint.textContent = "TAP TO RESUME";
     statusText.textContent = "Timer paused";
     pauseBtn.textContent = "Resume";
@@ -145,7 +145,6 @@
     remainingSeconds = DURATION_SECONDS;
     endTimeMs = null;
 
-    canButton.classList.remove("running");
     tapHint.textContent = "TAP TO START";
     statusText.textContent = "Tap the can to start your 20-minute countdown";
     pauseBtn.disabled = true;
@@ -163,7 +162,6 @@
     remainingSeconds = 0;
     updateUI();
 
-    canButton.classList.remove("running");
     tapHint.textContent = "DONE";
     statusText.textContent = "20 minutes complete!";
     pauseBtn.disabled = true;
