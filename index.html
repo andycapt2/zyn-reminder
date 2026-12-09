@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>20-Minute Pouch Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>20-Min Timer</h1>
+      <p id="status-text" class="status-text">Tap the can to start your 20-minute countdown</p>
+    </header>
+
+    <section class="can-stage">
+      <!-- Progress Ring around the can -->
+      <svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true">
+        <circle class="progress-ring__bg" cx="160" cy="160" r="146" />
+        <circle id="progress-circle" class="progress-ring__fill" cx="160" cy="160" r="146" />
+      </svg>
+
+      <!-- ZYN-style Can Button -->
+      <button id="can-button" class="zyn-can" type="button" aria-label="Start 20 minute countdown timer">
+        <div class="can-rim">
+          <div class="can-lid">
+            <div class="can-top-arc">
+              <span class="warning-strip">20 MINUTE SESSION</span>
+            </div>
+
+            <div class="can-center-badge">
+              <div class="brand-wordmark">ZYN</div>
+              <div class="flavor-tag" id="flavor-label">COOL MINT</div>
+              <div class="timer-display" id="timer-display">20:00</div>
+              <div class="tap-hint" id="tap-hint">TAP TO START</div>
+            </div>
+
+            <div class="can-bottom-arc">
+              <span class="strength-dots" aria-hidden="true">
+                <i class="dot filled"></i>
+                <i class="dot filled"></i>
+                <i class="dot"></i>
+                <i class="dot"></i>
+              </span>
+              <span class="strength-text">6 MG</span>
+            </div>
+          </div>
+        </div>
+      </button>
+    </section>
+
+    <section class="controls">
+      <button id="pause-btn" class="btn btn-secondary" type="button" disabled>Pause</button>
+      <button id="reset-btn" class="btn btn-outline" type="button" disabled>Reset</button>
+      <button id="test-sound-btn" class="btn btn-ghost" type="button">Test Alarm</button>
+    </section>
+
+    <section class="flavor-picker" aria-label="Can color theme">
+      <button class="swatch active" data-theme="cool-mint" data-label="COOL MINT" aria-label="Cool Mint theme"></button>
+      <button class="swatch" data-theme="wintergreen" data-label="WINTERGREEN" aria-label="Wintergreen theme"></button>
+      <button class="swatch" data-theme="spearmint" data-label="SPEARMINT" aria-label="Spearmint theme"></button>
+      <button class="swatch" data-theme="citrus" data-label="CITRUS" aria-label="Citrus theme"></button>
+      <button class="swatch" data-theme="coffee" data-label="COFFEE" aria-label="Coffee theme"></button>
+    </section>
+  </main>
+
+  <!-- Alarm Modal when 20 mins are up -->
+  <div id="alarm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="alarm-title">
+    <div class="modal-card">
+      <div class="alarm-pulse">🔔</div>
+      <h2 id="alarm-title">Time's Up!</h2>
+      <p>Your 20-minute countdown has finished.</p>
+      <button id="dismiss-alarm-btn" class="btn btn-primary" type="button">Stop Alarm</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
